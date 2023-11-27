@@ -3,7 +3,6 @@ package me.vehbi.wordgame;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
@@ -43,8 +42,13 @@ public class HelloController {
 
     public void runTryGuess(MouseEvent mouseEvent) {
         String word = guessWord.getText();
-        if (word.length() != 5) {
-            return;
-        }
+        if (word.length() != 5) return;
+        AtomicInteger curr = new AtomicInteger();
+        letterBoxes.get(0).forEach(group -> {
+            Text letterBox = (Text) ((Group)group).getChildren().get(1);
+            letterBox.setText(word.split("")[curr.get()]);
+            curr.getAndIncrement();
+
+        });
     }
 }
