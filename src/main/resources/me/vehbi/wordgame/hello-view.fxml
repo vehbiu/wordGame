@@ -2,6 +2,7 @@
 
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
@@ -293,16 +294,20 @@
                   </Pane>
                   <Pane layoutX="122.0" layoutY="419.0">
                      <children>
-                        <TextField fx:id="guessWord" promptText="Word" />
+                        <TextField fx:id="guessWord" onKeyTyped="#runGuessKeyTyped" promptText="Word" />
                         <Button layoutX="149.0" mnemonicParsing="false" onMouseClicked="#runTryGuess" text="Try Guess" />
                      </children>
                   </Pane>
                </children></AnchorPane>
       </content>
     </Tab>
-    <Tab text="Untitled Tab 2">
+    <Tab text="Word List">
       <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <ListView fx:id="validWordList" layoutX="14.0" layoutY="86.0" prefHeight="403.0" prefWidth="432.0" />
+                  <TextField layoutX="155.0" layoutY="36.0" onKeyTyped="#runSearchQuery" promptText="Search Query" />
+               </children></AnchorPane>
       </content>
     </Tab>
   </tabs>

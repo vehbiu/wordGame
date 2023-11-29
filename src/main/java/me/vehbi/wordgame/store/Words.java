@@ -14,6 +14,7 @@ public final class Words {
     }
 
     public static boolean isValid(String word) {
+        if (word.length() != 5) return false;
         return Arrays.asList(words).contains(word.toLowerCase());
     }
 }

@@ -2,11 +2,21 @@ package me.vehbi.wordgame;
 
 import javafx.fxml.FXML;
 import javafx.scene.Group;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import me.vehbi.wordgame.store.Words;
+import me.vehbi.wordgame.util.NotifUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,9 +26,11 @@ public class HelloController {
     public Pane letterRows;
     private final ArrayList<ArrayList<Group>> letterBoxes = new ArrayList<>();
     public TextField guessWord;
+    public ListView<String> validWordList;
 
     @FXML
     private void initialize() {
+        validWordList.getItems().addAll(Words.words);
 //        AtomicInteger row = new AtomicInteger();
         letterRows.getChildren().forEach(pane -> {
             Pane item = (Pane) pane;
@@ -33,10 +45,10 @@ public class HelloController {
             item.getChildren().forEach(charBox -> {
 //                System.out.println(charBox);
 //                System.out.println("Col: " + col.getAndIncrement());
-                Group charGroup = (Group) charBox;
-                Text textArea = (Text) charGroup.getChildren().get(1);
-                String randomChar = String.valueOf((char) (Math.random() * 26 + 'a'));
-                textArea.setText(randomChar);
+                Text textArea = (Text) ((Group) charBox).getChildren().get(1);
+//                textArea.setText("X");
+                textArea.setText("-");
+                ((Rectangle)((Group)charBox).getChildren().get(0)).setFill(Color.GRAY);
             });
         });
 //        System.out.println(letterBoxes);
@@ -45,12 +57,33 @@ public class HelloController {
     @FXML
     private void runTryGuess() {
         String word = guessWord.getText();
-        if (word.length() != 5) return;
-        if (!Words.isValid(word)) return;
+        if (word.length() != 5) {
+            NotifUtil.showError("Words must be 5 letters long!");
+            return;
+        };
+        if (!Words.isValid(word)) {
+            NotifUtil.showError(String.format("The word %s is not valid! Check the Word List tab to see if a word is valid!", word));
+            return;
+        };
         AtomicInteger curr = new AtomicInteger();
         letterBoxes.get(0).forEach(group -> {
             Text letterBox = (Text) group.getChildren().get(1);
             letterBox.setText(word.split("")[curr.getAndIncrement()]);
         });
+    }
+
+    public void runSearchQuery(KeyEvent keyEvent) {
+        String search = ((TextField)keyEvent.getSource()).getText();
+        validWordList.getItems().clear();
+        validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.contains(search)).toArray(String[]::new));
+        System.out.printf("Search: %s\n", search);
+    }
+
+    public void runGuessKeyTyped(KeyEvent keyEvent) {
+        TextField textField = (TextField)keyEvent.getSource();
+        String search = textField.getText();
+        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
+//        textField.setStyle("-fx-border-radius: 3px");
+//        textField.setBackground(Background.fill(() ? Color.WHITE : Color.RED));
     }
 }

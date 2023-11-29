@@ -5,11 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6288a029-1a18-42fe-a276-287441bb30a1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/store/Words.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/FileUtil.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/words.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/NotifUtil.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/store/Words.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/store/Words.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +85,8 @@
       <workItem from="1700500538547" duration="810000" />
       <workItem from="1700586746728" duration="1333000" />
       <workItem from="1701104495004" duration="2255000" />
-      <workItem from="1701191083308" duration="1595000" />
+      <workItem from="1701191083308" duration="2343000" />
+      <workItem from="1701277213727" duration="1851000" />
     </task>
     <servers />
   </component>
