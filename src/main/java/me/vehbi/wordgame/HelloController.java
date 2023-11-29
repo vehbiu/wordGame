@@ -15,6 +15,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import me.vehbi.wordgame.game.Round;
 import me.vehbi.wordgame.store.Words;
 import me.vehbi.wordgame.util.NotifUtil;
 
