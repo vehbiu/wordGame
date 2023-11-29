@@ -82,7 +82,9 @@ public class HelloController {
     public void runGuessKeyTyped(KeyEvent keyEvent) {
         TextField textField = (TextField)keyEvent.getSource();
         String search = textField.getText();
-        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
+//        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
+        textField.setStyle(String.format("-fx-text-fill: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
+
 //        textField.setStyle("-fx-border-radius: 3px");
 //        textField.setBackground(Background.fill(() ? Color.WHITE : Color.RED));
     }
