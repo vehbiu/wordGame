@@ -2,9 +2,7 @@ package me.vehbi.wordgame;
 
 import javafx.fxml.FXML;
 import javafx.scene.Group;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
@@ -15,6 +13,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import me.vehbi.wordgame.game.Difficulty;
+import me.vehbi.wordgame.game.Game;
 import me.vehbi.wordgame.game.Round;
 import me.vehbi.wordgame.store.Words;
 import me.vehbi.wordgame.util.NotifUtil;
@@ -24,10 +24,16 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class HelloController {
-    public Pane letterRows;
+    @FXML
+    private Pane letterRows;
+    @FXML
     private final ArrayList<ArrayList<Group>> letterBoxes = new ArrayList<>();
-    public TextField guessWord;
-    public ListView<String> validWordList;
+    @FXML
+    private TextField guessWord;
+    @FXML
+    private ListView<String> validWordList;
+    @FXML
+    private TabPane mainPane;
 
     @FXML
     private void initialize() {
@@ -39,9 +45,7 @@ public class HelloController {
 //            System.out.println("Row: " + row.getAndIncrement());
 
             letterBoxes.add(new ArrayList<>() {{
-                item.getChildren().forEach(charBox -> {
-                    add((Group) charBox);
-                });
+                item.getChildren().forEach(charBox -> add((Group) charBox));
             }});
             item.getChildren().forEach(charBox -> {
 //                System.out.println(charBox);
@@ -88,5 +92,14 @@ public class HelloController {
 
 //        textField.setStyle("-fx-border-radius: 3px");
 //        textField.setBackground(Background.fill(() ? Color.WHITE : Color.RED));
+    }
+
+    @FXML
+    private void runSetDifficulty(MouseEvent mouseEvent) {
+        String name = ((Button)mouseEvent.getSource()).getText();
+        Game.difficulty = Difficulty.fromString(name);
+        mainPane.getTabs().remove(mainPane.getTabs().get(0));
+        mainPane.getTabs().forEach(tab -> tab.setDisable(false));
+        mainPane.getSelectionModel().select(0);
     }
 }

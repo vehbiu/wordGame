@@ -1,0 +1,18 @@
+package me.vehbi.wordgame.game;
+
+import java.util.ArrayList;
+
+public final class Game {
+    private static ArrayList<Round> roundHistory;
+    public static Difficulty difficulty;
+
+    public static Round getCurrentRound() {
+        return roundHistory.get(roundHistory.size() - 1);
+    }
+
+    public static Round startnewRound() {
+        Round round = new Round(difficulty);
+        roundHistory.add(round);
+        return round;
+    }
+}

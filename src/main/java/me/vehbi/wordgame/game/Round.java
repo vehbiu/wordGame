@@ -6,11 +6,13 @@ import java.util.ArrayList;
 
 public class Round {
    private final String word;
-   private final ArrayList<String> guesses;
+   private final int maxGuesses;
+    private final ArrayList<String> guesses = new ArrayList<>();
 
-   public Round() {
+   public Round(Difficulty difficulty) {
+       this.maxGuesses = difficulty.getRowCount();
        this.word = Words.getRandomWord();
-       this.guesses = new ArrayList<>();
+//       this.guesses = new ArrayList<>();
    }
 
     public final String getWord() {
