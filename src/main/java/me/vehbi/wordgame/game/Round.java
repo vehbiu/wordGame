@@ -12,9 +12,17 @@ public class Round {
    public Round(Difficulty difficulty) {
        this.maxGuesses = difficulty.getRowCount();
        this.word = Words.getRandomWord();
+       System.out.println("Word: " + word);
 //       this.guesses = new ArrayList<>();
    }
 
+    public int getGuessAmt() {
+       return guesses.size();
+    }
+
+    public void addGuess(String word) {
+       guesses.add(word);
+    }
     public final String getWord() {
         return word;
     }

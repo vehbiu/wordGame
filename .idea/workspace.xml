@@ -5,10 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6288a029-1a18-42fe-a276-287441bb30a1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Difficulty.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Game.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Game.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Round.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Round.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" afterDir="false" />
     </list>
@@ -36,20 +36,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "H:/CompSci/GitHub/countryBattles",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;H:/CompSci/GitHub/countryBattles&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="H:\CompSci\GitHub\wordGame\wordGame\src\main\resources" />
@@ -88,7 +88,9 @@
       <workItem from="1701104495004" duration="2255000" />
       <workItem from="1701191083308" duration="2343000" />
       <workItem from="1701277213727" duration="2729000" />
-      <workItem from="1701363548875" duration="2568000" />
+      <workItem from="1701363548875" duration="2860000" />
+      <workItem from="1701709591824" duration="1467000" />
+      <workItem from="1701799441614" duration="1718000" />
     </task>
     <servers />
   </component>

@@ -3,6 +3,7 @@ package me.vehbi.wordgame;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
@@ -57,6 +58,7 @@ public class HelloController {
             });
         });
 //        System.out.println(letterBoxes);
+        Game.startNewRound();
     }
 
     @FXML
@@ -65,16 +67,29 @@ public class HelloController {
         if (word.length() != 5) {
             NotifUtil.showError("Words must be 5 letters long!");
             return;
-        };
+        }
         if (!Words.isValid(word)) {
             NotifUtil.showError(String.format("The word %s is not valid! Check the Word List tab to see if a word is valid!", word));
             return;
-        };
+        }
+        String[] _word = word.split("");
         AtomicInteger curr = new AtomicInteger();
-        letterBoxes.get(0).forEach(group -> {
+        String currWord = Game.getCurrentRound().getWord();
+        letterBoxes.get(Game.getCurrentRound().getGuessAmt()).forEach(group -> {
             Text letterBox = (Text) group.getChildren().get(1);
-            letterBox.setText(word.split("")[curr.getAndIncrement()]);
+            String chr = _word[curr.getAndIncrement()];
+            letterBox.setText(chr);
+            if (!currWord.contains(chr)) {
+                letterBox.setFill(Color.RED);
+            } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
+                letterBox.setFill(Color.GREEN);
+            } else {
+                letterBox.setFill(Color.YELLOW);
+            }
+//            letterBox.setFill()
         });
+        Game.getCurrentRound().addGuess(guessWord.getText());
+        guessWord.clear();
     }
 
     public void runSearchQuery(KeyEvent keyEvent) {
@@ -85,6 +100,11 @@ public class HelloController {
     }
 
     public void runGuessKeyTyped(KeyEvent keyEvent) {
+//        if () {
+//            System.out.println("Okay its enter");
+//            runTryGuess();
+//            return;
+//        }
         TextField textField = (TextField)keyEvent.getSource();
         String search = textField.getText();
 //        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
@@ -101,5 +121,10 @@ public class HelloController {
         mainPane.getTabs().remove(mainPane.getTabs().get(0));
         mainPane.getTabs().forEach(tab -> tab.setDisable(false));
         mainPane.getSelectionModel().select(0);
+    }
+
+    public void runKeyPressed(KeyEvent keyEvent) {
+        if (!keyEvent.getCode().equals(KeyCode.ENTER)) return;
+        runTryGuess();
     }
 }

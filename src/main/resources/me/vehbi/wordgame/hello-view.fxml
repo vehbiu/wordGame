@@ -315,7 +315,7 @@
                   </Pane>
                   <Pane layoutX="122.0" layoutY="419.0">
                      <children>
-                        <TextField fx:id="guessWord" onKeyTyped="#runGuessKeyTyped" promptText="Word" />
+                        <TextField fx:id="guessWord" onKeyPressed="#runKeyPressed" onKeyTyped="#runGuessKeyTyped" promptText="Word" />
                         <Button layoutX="149.0" mnemonicParsing="false" onMouseClicked="#runTryGuess" text="Try Guess" />
                      </children>
                   </Pane>
