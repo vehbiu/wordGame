@@ -6,17 +6,12 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import me.vehbi.wordgame.game.Difficulty;
 import me.vehbi.wordgame.game.Game;
-import me.vehbi.wordgame.game.Round;
 import me.vehbi.wordgame.store.Words;
 import me.vehbi.wordgame.util.NotifUtil;
 
@@ -42,23 +37,54 @@ public class HelloController {
 //        AtomicInteger row = new AtomicInteger();
         letterRows.getChildren().forEach(pane -> {
             Pane item = (Pane) pane;
-//            AtomicInteger col = new AtomicInteger();
-//            System.out.println("Row: " + row.getAndIncrement());
 
             letterBoxes.add(new ArrayList<>() {{
                 item.getChildren().forEach(charBox -> add((Group) charBox));
             }});
             item.getChildren().forEach(charBox -> {
-//                System.out.println(charBox);
-//                System.out.println("Col: " + col.getAndIncrement());
                 Text textArea = (Text) ((Group) charBox).getChildren().get(1);
-//                textArea.setText("X");
                 textArea.setText("-");
                 ((Rectangle)((Group)charBox).getChildren().get(0)).setFill(Color.GRAY);
             });
         });
 //        System.out.println(letterBoxes);
         Game.startNewRound();
+    }
+
+    @FXML
+    private void clearAllTextFields() {
+        letterBoxes.forEach(box -> box.forEach(group -> {
+            Text textArea = (Text) group.getChildren().get(1);
+            textArea.setText("-");
+            textArea.setFill(Color.BLACK);
+//            textArea.setStyle("-fx-text-fill: black;");
+            ((Rectangle) group.getChildren().get(0)).setFill(Color.GRAY);
+        }));
+    }
+
+    private void display() {
+        clearAllTextFields();
+        AtomicInteger i = new AtomicInteger();
+        String currWord = Game.getCurrentRound().getWord();
+        Game.getCurrentRound().getGuesses().forEach(word -> {;
+            AtomicInteger curr = new AtomicInteger();
+            String[] _word = word.split("");
+            letterBoxes.get(i.getAndIncrement()).forEach(group -> {
+                Text letterBox = (Text) group.getChildren().get(1);
+                String chr = _word[curr.getAndIncrement()];
+                letterBox.setText(chr);
+                if (!currWord.contains(chr)) {
+                    letterBox.setFill(Color.RED);
+                } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
+                    letterBox.setFill(Color.GREEN);
+                } else {
+                    letterBox.setFill(Color.YELLOW);
+                }
+//            letterBox.setFill()
+            });
+
+        });
+
     }
 
     @FXML
@@ -72,24 +98,29 @@ public class HelloController {
             NotifUtil.showError(String.format("The word %s is not valid! Check the Word List tab to see if a word is valid!", word));
             return;
         }
-        String[] _word = word.split("");
-        AtomicInteger curr = new AtomicInteger();
+//        String[] _word = word.split("");
+//        AtomicInteger curr = new AtomicInteger();
+//        String currWord = Game.getCurrentRound().getWord();
+//        letterBoxes.get(Game.getCurrentRound().getGuessAmt()).forEach(group -> {
+//            Text letterBox = (Text) group.getChildren().get(1);
+//            String chr = _word[curr.getAndIncrement()];
+//            letterBox.setText(chr);
+//            if (!currWord.contains(chr)) {
+//                letterBox.setFill(Color.RED);
+//            } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
+//                letterBox.setFill(Color.GREEN);
+//            } else {
+//                letterBox.setFill(Color.YELLOW);
+//            }
+////            letterBox.setFill()
+//        });
+        Game.getCurrentRound().addGuess(word);
         String currWord = Game.getCurrentRound().getWord();
-        letterBoxes.get(Game.getCurrentRound().getGuessAmt()).forEach(group -> {
-            Text letterBox = (Text) group.getChildren().get(1);
-            String chr = _word[curr.getAndIncrement()];
-            letterBox.setText(chr);
-            if (!currWord.contains(chr)) {
-                letterBox.setFill(Color.RED);
-            } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
-                letterBox.setFill(Color.GREEN);
-            } else {
-                letterBox.setFill(Color.YELLOW);
-            }
-//            letterBox.setFill()
-        });
-        Game.getCurrentRound().addGuess(guessWord.getText());
+        if (word.equals(currWord)) {
+            Game.startNewRound();
+        }
         guessWord.clear();
+        display();
     }
 
     public void runSearchQuery(KeyEvent keyEvent) {
@@ -109,7 +140,6 @@ public class HelloController {
         String search = textField.getText();
 //        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
         textField.setStyle(String.format("-fx-text-fill: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
-
 //        textField.setStyle("-fx-border-radius: 3px");
 //        textField.setBackground(Background.fill(() ? Color.WHITE : Color.RED));
     }

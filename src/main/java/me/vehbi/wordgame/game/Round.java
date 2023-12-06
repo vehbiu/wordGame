@@ -16,6 +16,10 @@ public class Round {
 //       this.guesses = new ArrayList<>();
    }
 
+   public boolean won() {
+       return guesses.get(guesses.size() - 1).equals(word);
+   }
+
     public int getGuessAmt() {
        return guesses.size();
     }
@@ -23,6 +27,11 @@ public class Round {
     public void addGuess(String word) {
        guesses.add(word);
     }
+
+    public ArrayList<String> getGuesses() {
+        return guesses;
+    }
+
     public final String getWord() {
         return word;
     }
