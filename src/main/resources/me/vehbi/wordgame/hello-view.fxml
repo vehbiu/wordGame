@@ -313,12 +313,13 @@
                         </Pane>
                      </children>
                   </Pane>
-                  <Pane layoutX="122.0" layoutY="419.0">
+                  <Pane fx:id="actionsPane" layoutX="122.0" layoutY="419.0">
                      <children>
                         <TextField fx:id="guessWord" onKeyPressed="#runKeyPressed" onKeyTyped="#runGuessKeyTyped" promptText="Word" />
                         <Button layoutX="149.0" mnemonicParsing="false" onMouseClicked="#runTryGuess" text="Try Guess" />
                      </children>
                   </Pane>
+                  <Button fx:id="playAgain" layoutX="122.0" layoutY="444.0" mnemonicParsing="false" onKeyPressed="#runPlayAgain" onMouseClicked="#runPlayAgain" prefHeight="25.0" prefWidth="217.0" text="Play Again" visible="false" />
                </children></AnchorPane>
       </content>
     </Tab>
@@ -331,5 +332,14 @@
                </children></AnchorPane>
       </content>
     </Tab>
+      <Tab closable="false" disable="true" text="Round History">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <ListView fx:id="roundHistory" layoutX="14.0" layoutY="15.0" prefHeight="486.0" prefWidth="432.0" />
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
   </tabs>
 </TabPane>

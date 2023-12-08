@@ -18,12 +18,17 @@ import me.vehbi.wordgame.util.NotifUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 public class HelloController {
     @FXML
-    private Pane letterRows;
+    private ListView<String> roundHistory;
     @FXML
-    private final ArrayList<ArrayList<Group>> letterBoxes = new ArrayList<>();
+    private Pane actionsPane;
+    @FXML
+    private Button playAgain;
+    @FXML
+    private Pane letterRows;
     @FXML
     private TextField guessWord;
     @FXML
@@ -31,23 +36,22 @@ public class HelloController {
     @FXML
     private TabPane mainPane;
 
+    private final ArrayList<ArrayList<Group>> letterBoxes = new ArrayList<>();
+
     @FXML
     private void initialize() {
         validWordList.getItems().addAll(Words.words);
-//        AtomicInteger row = new AtomicInteger();
         letterRows.getChildren().forEach(pane -> {
             Pane item = (Pane) pane;
-
             letterBoxes.add(new ArrayList<>() {{
                 item.getChildren().forEach(charBox -> add((Group) charBox));
             }});
             item.getChildren().forEach(charBox -> {
                 Text textArea = (Text) ((Group) charBox).getChildren().get(1);
                 textArea.setText("-");
-                ((Rectangle)((Group)charBox).getChildren().get(0)).setFill(Color.GRAY);
+                ((Rectangle) ((Group) charBox).getChildren().get(0)).setFill(Color.GRAY);
             });
         });
-//        System.out.println(letterBoxes);
         Game.startNewRound();
     }
 
@@ -57,7 +61,6 @@ public class HelloController {
             Text textArea = (Text) group.getChildren().get(1);
             textArea.setText("-");
             textArea.setFill(Color.BLACK);
-//            textArea.setStyle("-fx-text-fill: black;");
             ((Rectangle) group.getChildren().get(0)).setFill(Color.GRAY);
         }));
     }
@@ -66,7 +69,7 @@ public class HelloController {
         clearAllTextFields();
         AtomicInteger i = new AtomicInteger();
         String currWord = Game.getCurrentRound().getWord();
-        Game.getCurrentRound().getGuesses().forEach(word -> {;
+        Game.getCurrentRound().getGuesses().forEach(word -> {
             AtomicInteger curr = new AtomicInteger();
             String[] _word = word.split("");
             letterBoxes.get(i.getAndIncrement()).forEach(group -> {
@@ -80,9 +83,15 @@ public class HelloController {
                 } else {
                     letterBox.setFill(Color.YELLOW);
                 }
-//            letterBox.setFill()
             });
+        });
 
+        roundHistory.getItems().clear();
+        Game.roundHistory.forEach(round -> {
+            if (round.equals(Game.getCurrentRound())) return;
+            roundHistory.getItems().add(String.format(
+                    "Correct: %s - Guess Count: %s - Guesses: %s - Won?: %s", round.getWord(), round.getGuessAmt(), round.getGuesses().stream().map(Object::toString).collect(Collectors.joining(", ")), round.won()
+            ));
         });
 
     }
@@ -98,55 +107,33 @@ public class HelloController {
             NotifUtil.showError(String.format("The word %s is not valid! Check the Word List tab to see if a word is valid!", word));
             return;
         }
-//        String[] _word = word.split("");
-//        AtomicInteger curr = new AtomicInteger();
-//        String currWord = Game.getCurrentRound().getWord();
-//        letterBoxes.get(Game.getCurrentRound().getGuessAmt()).forEach(group -> {
-//            Text letterBox = (Text) group.getChildren().get(1);
-//            String chr = _word[curr.getAndIncrement()];
-//            letterBox.setText(chr);
-//            if (!currWord.contains(chr)) {
-//                letterBox.setFill(Color.RED);
-//            } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
-//                letterBox.setFill(Color.GREEN);
-//            } else {
-//                letterBox.setFill(Color.YELLOW);
-//            }
-////            letterBox.setFill()
-//        });
         Game.getCurrentRound().addGuess(word);
         String currWord = Game.getCurrentRound().getWord();
         if (word.equals(currWord)) {
-            Game.startNewRound();
+            NotifUtil.showSuccess("You won! Good job!");
+            setButtonsDisabled(true);
         }
         guessWord.clear();
         display();
     }
 
     public void runSearchQuery(KeyEvent keyEvent) {
-        String search = ((TextField)keyEvent.getSource()).getText();
+        String search = ((TextField) keyEvent.getSource()).getText();
         validWordList.getItems().clear();
         validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.contains(search)).toArray(String[]::new));
         System.out.printf("Search: %s\n", search);
     }
 
     public void runGuessKeyTyped(KeyEvent keyEvent) {
-//        if () {
-//            System.out.println("Okay its enter");
-//            runTryGuess();
-//            return;
-//        }
-        TextField textField = (TextField)keyEvent.getSource();
+
+        TextField textField = (TextField) keyEvent.getSource();
         String search = textField.getText();
-//        textField.setStyle(String.format("-fx-border-color: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
         textField.setStyle(String.format("-fx-text-fill: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
-//        textField.setStyle("-fx-border-radius: 3px");
-//        textField.setBackground(Background.fill(() ? Color.WHITE : Color.RED));
     }
 
     @FXML
     private void runSetDifficulty(MouseEvent mouseEvent) {
-        String name = ((Button)mouseEvent.getSource()).getText();
+        String name = ((Button) mouseEvent.getSource()).getText();
         Game.difficulty = Difficulty.fromString(name);
         mainPane.getTabs().remove(mainPane.getTabs().get(0));
         mainPane.getTabs().forEach(tab -> tab.setDisable(false));
@@ -156,5 +143,19 @@ public class HelloController {
     public void runKeyPressed(KeyEvent keyEvent) {
         if (!keyEvent.getCode().equals(KeyCode.ENTER)) return;
         runTryGuess();
+    }
+
+    public void runPlayAgain() {
+        Game.startNewRound();
+        setButtonsDisabled(false);
+        display();
+    }
+
+    private void setButtonsDisabled(boolean isGameOver) {
+        Game.roundHistory.forEach(round -> System.out.print(round.getGuesses() + ","));
+        playAgain.setDisable(!isGameOver);
+        playAgain.setVisible(isGameOver);
+        actionsPane.setDisable(isGameOver);
+        actionsPane.setVisible(!isGameOver);
     }
 }

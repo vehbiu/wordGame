@@ -13,10 +13,10 @@ public class Round {
        this.maxGuesses = difficulty.getRowCount();
        this.word = Words.getRandomWord();
        System.out.println("Word: " + word);
-//       this.guesses = new ArrayList<>();
    }
 
    public boolean won() {
+       if (guesses.isEmpty()) return false;
        return guesses.get(guesses.size() - 1).equals(word);
    }
 
