@@ -1,12 +1,14 @@
 package me.vehbi.wordgame.game;
 
 import me.vehbi.wordgame.store.Words;
+import me.vehbi.wordgame.util.TimeUtil;
 
 import java.util.ArrayList;
 
 public class Round {
-   private final String word;
-   private final int maxGuesses;
+    private final String word;
+    private final int maxGuesses;
+    private int startedAt;
     private final ArrayList<String> guesses = new ArrayList<>();
 
    public Round(Difficulty difficulty) {
@@ -20,12 +22,34 @@ public class Round {
        return guesses.get(guesses.size() - 1).equals(word);
    }
 
+   public boolean lost() {
+       if (guesses.isEmpty()) return false;
+       if (startedAt == 0) return false;
+       return (guesses.size() >= maxGuesses) || (startedAt + 60 < TimeUtil.unix());
+   }
+
+   public int getTimeLeft() {
+       if (startedAt == 0) return 60;
+       return (int) (startedAt + 60 - TimeUtil.unix());
+   }
+
+//   private boolean isOver() {
+//       return (guesses.size() >= maxGuesses) || (startedAt + 60 < (System.currentTimeMillis() / 1000)) || won();
+//   }
+
     public int getGuessAmt() {
        return guesses.size();
     }
 
     public void addGuess(String word) {
        guesses.add(word);
+       if (guesses.size() == 1) {
+           startedAt = TimeUtil.unix();
+       }
+    }
+
+    public int getStartedAt() {
+        return startedAt;
     }
 
     public ArrayList<String> getGuesses() {
@@ -34,5 +58,9 @@ public class Round {
 
     public final String getWord() {
         return word;
+    }
+
+    public int getMaxGuesses() {
+        return maxGuesses;
     }
 }

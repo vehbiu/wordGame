@@ -1,5 +1,6 @@
 package me.vehbi.wordgame;
 
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.*;
@@ -14,6 +15,7 @@ import me.vehbi.wordgame.game.Difficulty;
 import me.vehbi.wordgame.game.Game;
 import me.vehbi.wordgame.store.Words;
 import me.vehbi.wordgame.util.NotifUtil;
+import me.vehbi.wordgame.util.TimeUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,6 +23,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 public class HelloController {
+    @FXML
+    private Text timeLeft;
     @FXML
     private ListView<String> roundHistory;
     @FXML
@@ -53,7 +57,24 @@ public class HelloController {
             });
         });
         Game.startNewRound();
+        new AnimationTimer() {
+            @Override
+            public void handle(long l) {
+                if (Game.getCurrentRound() == null) return;
+//                if (Game.getCurrentRound().getGuesses().size() >= Game.getCurrentRound().getMaxGuesses()) {
+//                    NotifUtil.showError("You lost! Better luck next time!");
+//                    setButtonsDisabled(true);
+//                    return;
+//                }
+                if (Game.getCurrentRound().lost() && !playAgain.isVisible()) {
+                    NotifUtil.showError("You lost! Better luck next time!");
+                    setButtonsDisabled(true);
+                }
+                HelloController.this.timeLeft.setText(String.format("Time Left: %s", Game.getCurrentRound().getTimeLeft()));
+            }
+        }.start();
     }
+
 
     @FXML
     private void clearAllTextFields() {

@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<TabPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="459.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.wordgame.HelloController">
+<TabPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="459.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.wordgame.HelloController">
   <tabs>
       <Tab text="Select Difficulty">
         <content>
@@ -320,6 +320,7 @@
                      </children>
                   </Pane>
                   <Button fx:id="playAgain" layoutX="122.0" layoutY="444.0" mnemonicParsing="false" onKeyPressed="#runPlayAgain" onMouseClicked="#runPlayAgain" prefHeight="25.0" prefWidth="217.0" text="Play Again" visible="false" />
+                  <Text fx:id="timeLeft" layoutX="105.0" layoutY="51.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" textAlignment="CENTER" wrappingWidth="250.13677978515625" />
                </children></AnchorPane>
       </content>
     </Tab>
