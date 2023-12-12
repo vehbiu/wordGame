@@ -10,42 +10,44 @@ public class Round {
     private final int maxGuesses;
     private int startedAt;
     private final ArrayList<String> guesses = new ArrayList<>();
+    private int maxTime;
 
-   public Round(Difficulty difficulty) {
-       this.maxGuesses = difficulty.getRowCount();
-       this.word = Words.getRandomWord();
-       System.out.println("Word: " + word);
-   }
+    public Round(Difficulty difficulty) {
+        this.maxGuesses = difficulty.getRowCount();
+        this.word = Words.getRandomWord();
+        this.maxTime = difficulty.getMaxTime();
+        System.out.println("Word: " + word);
+    }
 
-   public boolean won() {
-       if (guesses.isEmpty()) return false;
-       return guesses.get(guesses.size() - 1).equals(word);
-   }
+    public boolean won() {
+        if (guesses.isEmpty()) return false;
+        return guesses.get(guesses.size() - 1).equals(word);
+    }
 
-   public boolean lost() {
-       if (guesses.isEmpty()) return false;
-       if (startedAt == 0) return false;
-       return (guesses.size() >= maxGuesses) || (startedAt + 60 < TimeUtil.unix());
-   }
+    public boolean lost() {
+        if (guesses.isEmpty()) return false;
+        if (startedAt == 0) return false;
+        return (guesses.size() >= maxGuesses) || (startedAt + maxTime < TimeUtil.unix());
+    }
 
-   public int getTimeLeft() {
-       if (startedAt == 0) return 60;
-       return (int) (startedAt + 60 - TimeUtil.unix());
-   }
+    public int getTimeLeft() {
+        if (startedAt == 0) return maxTime;
+        return (int) (startedAt + maxTime - TimeUtil.unix());
+    }
 
 //   private boolean isOver() {
 //       return (guesses.size() >= maxGuesses) || (startedAt + 60 < (System.currentTimeMillis() / 1000)) || won();
 //   }
 
     public int getGuessAmt() {
-       return guesses.size();
+        return guesses.size();
     }
 
     public void addGuess(String word) {
-       guesses.add(word);
-       if (guesses.size() == 1) {
-           startedAt = TimeUtil.unix();
-       }
+        guesses.add(word);
+        if (guesses.size() == 1) {
+            startedAt = TimeUtil.unix();
+        }
     }
 
     public int getStartedAt() {

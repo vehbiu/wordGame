@@ -18,4 +18,12 @@ public enum Difficulty {
             case HARD -> 3;
         };
     }
+
+    public int getMaxTime() {
+        return switch (this) {
+            case EASY -> 60;
+            case MEDIUM -> 45;
+            case HARD -> 30;
+        };
+    }
 }

@@ -70,7 +70,12 @@ public class HelloController {
                     NotifUtil.showError("You lost! Better luck next time!");
                     setButtonsDisabled(true);
                 }
-                HelloController.this.timeLeft.setText(String.format("Time Left: %s", Game.getCurrentRound().getTimeLeft()));
+                int timeLeft = Game.getCurrentRound().getTimeLeft();
+                if (timeLeft <= 0) {
+                    HelloController.this.timeLeft.setText("No Time Left!");
+                    return;
+                }
+                HelloController.this.timeLeft.setText(String.format("Time Left: %s", timeLeft));
             }
         }.start();
     }
@@ -142,11 +147,10 @@ public class HelloController {
         String search = ((TextField) keyEvent.getSource()).getText();
         validWordList.getItems().clear();
         validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.contains(search)).toArray(String[]::new));
-        System.out.printf("Search: %s\n", search);
+//        System.out.printf("Search: %s\n", search);
     }
 
     public void runGuessKeyTyped(KeyEvent keyEvent) {
-
         TextField textField = (TextField) keyEvent.getSource();
         String search = textField.getText();
         textField.setStyle(String.format("-fx-text-fill: %s;", (Words.isValid(search) || search.isEmpty()) ? "green" : "red"));
@@ -159,6 +163,12 @@ public class HelloController {
         mainPane.getTabs().remove(mainPane.getTabs().get(0));
         mainPane.getTabs().forEach(tab -> tab.setDisable(false));
         mainPane.getSelectionModel().select(0);
+        int rowCount = Game.difficulty.getRowCount();
+        if (rowCount == 5) return;
+        for (int i = 0; i < 5 - rowCount; i++) {
+            letterRows.getChildren().remove(letterRows.getChildren().size() - 1);
+        }
+
     }
 
     public void runKeyPressed(KeyEvent keyEvent) {
@@ -173,7 +183,7 @@ public class HelloController {
     }
 
     private void setButtonsDisabled(boolean isGameOver) {
-        Game.roundHistory.forEach(round -> System.out.print(round.getGuesses() + ","));
+//        Game.roundHistory.forEach(round -> System.out.print(round.getGuesses() + ","));
         playAgain.setDisable(!isGameOver);
         playAgain.setVisible(isGameOver);
         actionsPane.setDisable(isGameOver);
