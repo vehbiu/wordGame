@@ -8,6 +8,10 @@
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/HelloController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/game/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/FileUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/FileUtil.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/NotifUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/wordgame/util/NotifUtil.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/wordgame/hello-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,7 +97,7 @@
       <workItem from="1702055342944" duration="2005000" />
       <workItem from="1702486716013" duration="83000" />
       <workItem from="1702486806814" duration="104000" />
-      <workItem from="1702573159185" duration="144000" />
+      <workItem from="1702573159185" duration="1384000" />
     </task>
     <servers />
   </component>

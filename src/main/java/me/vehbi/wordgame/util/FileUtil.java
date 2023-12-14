@@ -8,9 +8,9 @@ import java.util.Scanner;
 
 
 public final class FileUtil {
-    public static boolean fileExists(String path) {
-        return new File(path).exists();
-    }
+//    public static boolean fileExists(String path) {
+//        return new File(path).exists();
+//    }
     public static String readFile(String path) {
         File file = new File(path);
         StringBuilder sb = new StringBuilder();
@@ -22,17 +22,17 @@ public final class FileUtil {
         }
         return sb.toString();
     }
-    public static void writeFile(String path, String content) {
-        try {
-            File file = new File(path);
-            if (!file.exists()) {
-                boolean success = file.createNewFile();
-                if (!success) throw new IOException("Unable to create file");
-            }
-            FileWriter writer = new FileWriter(path);
-            writer.write(content);
-            writer.close();
-        } catch (Exception ignored) {}
-    }
+//    public static void writeFile(String path, String content) {
+//        try {
+//            File file = new File(path);
+//            if (!file.exists()) {
+//                boolean success = file.createNewFile();
+//                if (!success) throw new IOException("Unable to create file");
+//            }
+//            FileWriter writer = new FileWriter(path);
+//            writer.write(content);
+//            writer.close();
+//        } catch (Exception ignored) {}
+//    }
 
 }

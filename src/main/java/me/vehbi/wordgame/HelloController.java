@@ -24,6 +24,8 @@ import java.util.stream.Collectors;
 
 public class HelloController {
     @FXML
+    private Text pts;
+    @FXML
     private Text timeLeft;
     @FXML
     private ListView<String> roundHistory;
@@ -67,6 +69,7 @@ public class HelloController {
 //                    return;
 //                }
                 if (Game.getCurrentRound().lost() && !playAgain.isVisible()) {
+                    Game.points -= (Game.getCurrentRound().getWord().length() / 2);
                     NotifUtil.showError("You lost! Better luck next time!");
                     setButtonsDisabled(true);
                 }
@@ -92,6 +95,7 @@ public class HelloController {
     }
 
     private void display() {
+        pts.setText(String.format("Points: %s", Game.points));
         clearAllTextFields();
         AtomicInteger i = new AtomicInteger();
         String currWord = Game.getCurrentRound().getWord();
@@ -104,8 +108,14 @@ public class HelloController {
                 letterBox.setText(chr);
                 if (!currWord.contains(chr)) {
                     letterBox.setFill(Color.RED);
+                    if (Game.difficulty == Difficulty.HARD) {
+                        Game.points--;
+                    }
                 } else if (currWord.indexOf(chr) == word.indexOf(chr)) {
                     letterBox.setFill(Color.GREEN);
+                    if (Game.difficulty == Difficulty.EASY) {
+                        Game.points++;
+                    }
                 } else {
                     letterBox.setFill(Color.YELLOW);
                 }
@@ -136,6 +146,7 @@ public class HelloController {
         Game.getCurrentRound().addGuess(word);
         String currWord = Game.getCurrentRound().getWord();
         if (word.equals(currWord)) {
+            Game.points += currWord.length();
             NotifUtil.showSuccess("You won! Good job!");
             setButtonsDisabled(true);
         }

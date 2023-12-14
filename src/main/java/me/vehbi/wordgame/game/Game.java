@@ -8,6 +8,7 @@ public final class Game {
     public static Round getCurrentRound() {
         return roundHistory.get(roundHistory.size() - 1);
     }
+    public static int points;
 
     public static void startNewRound() {
         Round round = new Round(difficulty);
