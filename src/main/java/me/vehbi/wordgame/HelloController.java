@@ -146,7 +146,11 @@ public class HelloController {
     public void runSearchQuery(KeyEvent keyEvent) {
         String search = ((TextField) keyEvent.getSource()).getText();
         validWordList.getItems().clear();
-        validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.contains(search)).toArray(String[]::new));
+        if (search.length() == 5) {
+            validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.matches(search.replaceAll("-", "."))).toArray(String[]::new));
+        } else {
+            validWordList.getItems().addAll(Arrays.stream(Words.words).filter(word -> word.contains(search)).toArray(String[]::new));
+        }
 //        System.out.printf("Search: %s\n", search);
     }
 
